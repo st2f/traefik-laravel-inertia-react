@@ -1,35 +1,17 @@
-// resources/js/setupTests.ts
 import '@testing-library/jest-dom';
+import { vi } from 'vitest';
 
-// -----------------------------
-// Mock global route() helper (Ziggy)
-// -----------------------------
-global.route = (name?: string, params?: Record<string, never>) => {
-  const baseUrl = 'http://localhost';
-
-  // If calling route() with no name, return object with .current()
+vi.stubGlobal('route', (name?: string, params?: Record<string, unknown>) => {
   if (!name) {
     return {
-      current: (currentName: string) => currentName === 'dashboard',
+      current: (currentName?: string) =>
+        currentName === undefined ? 'dashboard' : currentName === 'dashboard',
     };
   }
 
-  // Build URL with query params if any
-  const paramStr =
-    params && Object.keys(params).length
-      ? '?' + Object.entries(params).map(([k, v]) => `${k}=${v}`).join('&')
-      : '';
+  const query = params && Object.keys(params).length
+    ? '?' + Object.entries(params).map(([key, value]) => `${key}=${value}`).join('&')
+    : '';
 
-  return `${baseUrl}/${name}${paramStr}`;
-};
-
-// -----------------------------
-// Mock authenticated user for AuthenticatedLayout
-// -----------------------------
-global.auth = {
-  user: {
-    id: 1,
-    name: 'Test User',
-    email: 'test@example.com',
-  },
-};
+  return `http://localhost/${name}${query}`;
+});

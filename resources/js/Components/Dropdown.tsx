@@ -1,8 +1,22 @@
-import { useState, createContext, useContext, Fragment } from 'react';
+import { useState, createContext, useContext, Fragment, type Dispatch, type SetStateAction } from 'react';
 import { Link } from '@inertiajs/react';
 import { Transition } from '@headlessui/react';
 
-const DropDownContext = createContext();
+type DropdownContext = {
+    open: boolean;
+    setOpen: Dispatch<SetStateAction<boolean>>;
+    toggleOpen: () => void;
+};
+
+const DropDownContext = createContext<DropdownContext | null>(null);
+
+function useDropdown() {
+    const context = useContext(DropDownContext);
+    if (!context) {
+        throw new Error('Dropdown parts must be rendered inside Dropdown');
+    }
+    return context;
+}
 
 const Dropdown = ({ children }) => {
     const [open, setOpen] = useState(false);
@@ -19,7 +33,7 @@ const Dropdown = ({ children }) => {
 };
 
 const Trigger = ({ children }) => {
-    const { open, setOpen, toggleOpen } = useContext(DropDownContext);
+    const { open, setOpen, toggleOpen } = useDropdown();
 
     return (
         <>
@@ -31,7 +45,7 @@ const Trigger = ({ children }) => {
 };
 
 const Content = ({ align = 'right', width = '48', contentClasses = 'py-1 bg-white dark:bg-gray-700', children }) => {
-    const { open, setOpen } = useContext(DropDownContext);
+    const { open, setOpen } = useDropdown();
 
     let alignmentClasses = 'origin-top';
 

@@ -5,7 +5,7 @@ import docker from 'react-syntax-highlighter/dist/esm/languages/prism/docker';
 import bash from 'react-syntax-highlighter/dist/esm/languages/prism/bash';
 import jsx from 'react-syntax-highlighter/dist/esm/languages/prism/jsx';
 import git from 'react-syntax-highlighter/dist/esm/languages/prism/git';
-import { okaidia } from 'react-syntax-highlighter/dist/esm/styles/prism'
+import { coy, okaidia } from 'react-syntax-highlighter/dist/esm/styles/prism'
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
@@ -23,7 +23,6 @@ export default function CodeHighlight({ style = '', codeToHighlight }) {
     <Markdown
       remarkPlugins={[remarkGfm]}
       children={codeToHighlight}
-      style={style}
       components={{
         code(props) {
           const {children, className, node, ...rest} = props

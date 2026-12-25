@@ -1,4 +1,6 @@
-export default function SecondaryButton({ type = 'button', className = '', disabled, children, ...props }) {
+import type { ComponentPropsWithoutRef } from 'react';
+
+export default function SecondaryButton({ type = 'button', className = '', disabled, children, ...props }: ComponentPropsWithoutRef<'button'>) {
     return (
         <button
             {...props}
