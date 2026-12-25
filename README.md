@@ -1,22 +1,20 @@
-# Laravel + Inertia + React (TypeScript) — Docker, Traefik & Full CI/CD
+# Article app
 
 [![Inertia build & deploy](https://github.com/st2f/traefik-laravel-inertia-react/actions/workflows/main.yml/badge.svg)](https://github.com/st2f/traefik-laravel-inertia-react/actions/workflows/main.yml)
 
-This project is a small demo application used to explore **modern full-stack workflows**.
-It includes a complete production-style environment:
+A small app to create, edit and preview Markdown articles. It gives me a real deployed target for practicing API, end-to-end and k6 performance testing.
 
-* **Docker + Traefik** for local and cloud deployments
-* **GitHub Actions CI/CD** with parallel jobs
-* **Self-hosted runners** [(Dockerized)](https://github.com/st2f/runner)
-* **Automated testing**: unit and integration tests, plus a smoke check after each deploy
+What the app should do is described in [docs/app-contracts.md](docs/app-contracts.md): endpoints, pages, validation rules, error cases and test data.
 
-The app itself is intentionally simple:
-✅ *Create, edit, and preview Markdown articles stored in a database.*
+Built with Laravel, Inertia, React and TypeScript. It runs on:
+
+- **Docker + Traefik** for local and cloud deployments
+- **GitHub Actions CI/CD** with parallel jobs
+- **Self-hosted runners** [(Dockerized)](https://github.com/st2f/runner)
 
 ![Screenshot from 2025-06-08 18-10-10](https://github.com/user-attachments/assets/81054c24-4a2c-4008-9377-a21381cbfa4a)
 
 ![Screenshot from 2025-06-08 18-07-32](https://github.com/user-attachments/assets/aa92b1df-adce-49ac-b352-ba7537fef581)
-
 
 ---
 
@@ -26,10 +24,10 @@ The CI/CD pipeline reproduces a real-world workflow with quality gates before de
 
 ### ✅ Code Quality Checks
 
-* **ESLint** (TypeScript & React)
-* **PHPStan** (Laravel)
-* **npm audit** for security vulnerabilities
-* **GitGuardian** for secret scanning
+- **ESLint** (TypeScript & React)
+- **PHPStan** (Laravel)
+- **npm audit** for security vulnerabilities
+- **GitGuardian** for secret scanning
 
 GitGuardian enforces security by allowing a pull request to proceed only if no secrets or credentials are detected in the code:
 <img width="851" height="531" alt="PR-check" src="https://github.com/user-attachments/assets/cdb74b0a-1f82-47d7-a427-73792797c832" />
@@ -46,7 +44,7 @@ GitGuardian enforces security by allowing a pull request to proceed only if no s
 
 ### **Laravel Feature / Unit tests**
 
-The project uses the default test suite from **Laravel Breeze + Inertia**: <img width="1612" height="1176" src="https://github.com/user-attachments/assets/d7867451-25dd-44db-aca3-c7ef90304936" />
+Feature tests cover the public API, article and category management, access control and authentication, on an in-memory database. <img width="1612" height="1176" src="https://github.com/user-attachments/assets/d7867451-25dd-44db-aca3-c7ef90304936" />
 
 ---
 
@@ -63,5 +61,3 @@ The project uses matrix builds and parallel jobs to speed up CI:
 <img width="2704" height="612" src="https://github.com/user-attachments/assets/95f621a8-cfad-4402-8f61-6dc2e5125c05" />
 
 ---
-
-
