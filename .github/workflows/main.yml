@@ -80,6 +80,7 @@ jobs:
           cd "$DIST_ROOT"
           composer install --no-interaction --prefer-dist --optimize-autoloader
           vendor/bin/phpstan analyse --level 0 app/
+          APP_KEY="base64:$(openssl rand -base64 32)" vendor/bin/phpunit
           composer install --no-interaction --prefer-dist --no-dev --optimize-autoloader
 
   deploy-test:
@@ -108,7 +109,7 @@ jobs:
             "$DIST_ROOT/" "$SERVER_USER@$SERVER_IP:$SERVER_DESTINATION_DIR"
 
   prepare-e2e-env:
-    needs: [npm-tests, php-tests]
+    needs: [deploy-test]
     runs-on: self-hosted
     steps:
       - uses: actions/checkout@v4
