@@ -5,3 +5,4 @@ docker-compose.yml
 storage/framework
 storage/logs
 bootstrap/cache
+/node_modules/
