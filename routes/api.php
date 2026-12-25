@@ -16,8 +16,8 @@ use App\Http\Controllers\Api\CategoryController;
 |
 */
 
-Route::apiResource('articles', ArticleController::class)->name('get','api.articles');
-Route::apiResource('categories', CategoryController::class)->name('get','api.categories');
+Route::apiResource('articles', ArticleController::class)->only(['index', 'show']);
+Route::apiResource('categories', CategoryController::class)->only(['index', 'show']);
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();

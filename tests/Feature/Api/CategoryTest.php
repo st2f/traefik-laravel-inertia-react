@@ -39,4 +39,15 @@ class CategoryTest extends TestCase
     {
         $this->getJson('/api/categories/999')->assertNotFound();
     }
+
+    public function test_the_category_api_is_read_only(): void
+    {
+        $category = Category::factory()->create();
+
+        $this->postJson('/api/categories')->assertMethodNotAllowed();
+        $this->patchJson("/api/categories/{$category->categoryId}")->assertMethodNotAllowed();
+        $this->deleteJson("/api/categories/{$category->categoryId}")->assertMethodNotAllowed();
+
+        $this->assertModelExists($category);
+    }
 }

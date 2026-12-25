@@ -66,4 +66,15 @@ class ArticleTest extends TestCase
             ->assertHeader('X-RateLimit-Limit', 60)
             ->assertHeader('X-RateLimit-Remaining', 59);
     }
+
+    public function test_the_article_api_is_read_only(): void
+    {
+        $article = Article::factory()->create();
+
+        $this->postJson('/api/articles')->assertMethodNotAllowed();
+        $this->patchJson("/api/articles/{$article->id}")->assertMethodNotAllowed();
+        $this->deleteJson("/api/articles/{$article->id}")->assertMethodNotAllowed();
+
+        $this->assertModelExists($article);
+    }
 }

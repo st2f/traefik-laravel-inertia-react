@@ -1,11 +1,12 @@
 //import fs from 'fs';
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import { renderWithProviders } from '@/testUtils/renderWithProviders';
 import EditArticle from '@/Pages/Content/EditArticle';
 import {
   mockAuth,
   mockArticle,
   mockRawCategories,
+  mockRouter,
 } from "@/__mocks__/testData";
 import { vi } from 'vitest';
 
@@ -70,5 +71,13 @@ describe('EditArticle Component', () => {
     // debug output
     //screen.debug();
     //fs.writeFileSync(`test-results/EditArticle.html`, container.innerHTML);
+  });
+
+  it('sends a DELETE request when deleting the article', () => {
+    renderWithProviders(<EditArticle auth={mockAuth} id={mockArticle.id} />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'delete' }));
+
+    expect(mockRouter.delete).toHaveBeenCalledWith(route('article.destroy', { id: mockArticle.id }));
   });
 });

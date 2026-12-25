@@ -33,7 +33,7 @@ class ArticleTest extends TestCase
         $this->get("/content/{$article->id}")->assertRedirect('/login');
         $this->post('/content/create', ['title' => 'New'])->assertRedirect('/login');
         $this->patch("/content/{$article->id}", ['title' => 'Changed'])->assertRedirect('/login');
-        $this->get(route('article.destroy', $article->id))->assertRedirect('/login');
+        $this->delete("/content/{$article->id}")->assertRedirect('/login');
 
         $this->assertDatabaseCount('articles', 1);
         $this->assertSame($article->title, $article->fresh()->title);
@@ -136,11 +136,23 @@ class ArticleTest extends TestCase
 
         $this
             ->actingAs(User::factory()->create())
-            ->get(route('article.destroy', $deleted->id))
+            ->delete("/content/{$deleted->id}")
             ->assertRedirect('/dashboard');
 
         $this->assertModelMissing($deleted);
         $this->assertModelExists($kept);
+    }
+
+    public function test_visiting_a_link_cannot_delete_an_article(): void
+    {
+        $article = Article::factory()->create();
+
+        $this
+            ->actingAs(User::factory()->create())
+            ->get("/content/delete/{$article->id}")
+            ->assertNotFound();
+
+        $this->assertModelExists($article);
     }
 
     public function test_updating_or_deleting_an_unknown_article_returns_not_found(): void
@@ -148,6 +160,6 @@ class ArticleTest extends TestCase
         $this->actingAs(User::factory()->create());
 
         $this->patch('/content/999', ['title' => 'Changed'])->assertNotFound();
-        $this->get(route('article.destroy', 999))->assertNotFound();
+        $this->delete('/content/999')->assertNotFound();
     }
 }
