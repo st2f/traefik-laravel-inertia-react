@@ -43,7 +43,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/content/create', [ArticleController::class, 'create'])->name('article.create');
     Route::get('/content/{id}', [ArticleController::class, 'edit'])->name('article.edit');
     Route::patch('/content/{id}', [ArticleController::class, 'update'])->name('article.update');
-    Route::get('/content/delete/{id}', [ArticleController::class, 'destroy'])->name('article.destroy');
+    Route::delete('/content/{id}', [ArticleController::class, 'destroy'])->name('article.destroy');
     // profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

@@ -8,11 +8,10 @@ import ActionButton from '@/Components/ActionButton';
 import TextArea from '@/Components/TextArea';
 import SelectMenu from '@/Components/SelectMenu';
 import CodeHighlighter from '@/Components/CodeHighlight';
-import { useForm } from '@inertiajs/react';
+import { router, useForm } from '@inertiajs/react';
 import { Transition } from '@headlessui/react';
 import { useState } from 'react';
 import { useData } from '@/Services/useData.js';
-import { Link } from '@inertiajs/react';
 
 export default function Edit({ auth, id }) {
   const article = useData(`/api/articles/` + id);
@@ -154,9 +153,7 @@ export default function Edit({ auth, id }) {
               </div>
 
             </form>
-            <Link href={route('article.destroy', {id: id})}>
-              <DangerButton>delete</DangerButton>
-            </Link>
+            <DangerButton onClick={() => router.delete(route('article.destroy', {id: id}))}>delete</DangerButton>
 
           </div>
         </div>
