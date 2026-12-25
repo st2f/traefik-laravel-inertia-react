@@ -6,17 +6,13 @@ import { mockAuth, mockRawCategories as  mockCategories, mockRouter } from '@/__
 import { vi } from "vitest";
 
 
-vi.mock('@/Services/useData.js', () => ({
-  useData: vi.fn(() => mockCategories),
-}));
-
 describe('EditCategories Component', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
   it('renders categories correctly', () => {
-    renderWithProviders(<EditCategories auth={mockAuth} />);
+    renderWithProviders(<EditCategories auth={mockAuth} categories={mockCategories} />);
 
     // Check category names
     mockCategories.forEach(c => {
@@ -25,7 +21,7 @@ describe('EditCategories Component', () => {
   });
 
   it('calls router.patch on update', () => {
-    renderWithProviders(<EditCategories auth={mockAuth} />);
+    renderWithProviders(<EditCategories auth={mockAuth} categories={mockCategories} />);
 
     const input = screen.getByDisplayValue('Tech');
     fireEvent.change(input, { target: { value: 'Tech Updated' } });
@@ -40,7 +36,7 @@ describe('EditCategories Component', () => {
   });
 
   it('calls router.post on delete', () => {
-    renderWithProviders(<EditCategories auth={mockAuth} />);
+    renderWithProviders(<EditCategories auth={mockAuth} categories={mockCategories} />);
 
     const deleteButton = screen.getAllByText('delete')[0];
     fireEvent.click(deleteButton);
@@ -53,7 +49,7 @@ describe('EditCategories Component', () => {
   });
 
   it('adds a new category', () => {
-    renderWithProviders(<EditCategories auth={mockAuth} />);
+    renderWithProviders(<EditCategories auth={mockAuth} categories={mockCategories} />);
 
     // Show new category input
     const toggleButton = screen.getByText('+');

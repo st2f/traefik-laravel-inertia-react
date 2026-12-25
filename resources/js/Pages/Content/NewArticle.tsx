@@ -10,24 +10,20 @@ import CodeHighlighter from '@/Components/CodeHighlight';
 import { useForm } from '@inertiajs/react';
 import { Transition } from '@headlessui/react';
 import { useState } from 'react';
-import { useData } from '@/Services/useData.js';
+import type { Auth, Category } from '@/types';
 
-export default function NewArticle({ auth }) {
-  // Hooks always first
+type NewArticleProps = {
+  auth: Auth;
+  categories: Category[];
+};
+
+export default function NewArticle({ auth, categories }: NewArticleProps) {
   const { data, setData, post, errors, recentlySuccessful } = useForm({
     title: '',
     content: '',
     category: '',
   });
   const [preview, setPreview] = useState(false);
-
-  // Fetch categories
-  const categories = useData('/api/categories');
-
-  // Early return only affects rendering
-  if (!categories.length) {
-    return <p>Loading...</p>;
-  }
 
   const mapCategories = categories.map(({ categoryId: value, categoryName: label }) => ({
     value: value.toString(),

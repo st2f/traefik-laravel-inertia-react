@@ -9,20 +9,22 @@ use Illuminate\Support\Facades\Redirect;
 use Inertia\Inertia;
 use Inertia\Response;
 use App\Models\Article;
+use App\Models\Category;
 
 class ArticleController extends Controller
 {
-    public function show($id)
+    public function show($id): Response
     {
         return Inertia::render('Article', [
-            'id' => $id,
+            'article' => Article::findOrFail($id),
         ]);
     }
 
     public function edit($id): Response
     {
         return Inertia::render('Content/EditArticle', [
-            'id' => $id,
+            'article' => Article::findOrFail($id),
+            'categories' => Category::all(),
             'status' => session('status'),
         ]);
     }
@@ -30,6 +32,7 @@ class ArticleController extends Controller
     public function new(): Response
     {
         return Inertia::render('Content/NewArticle', [
+            'categories' => Category::all(),
             'status' => session('status'),
         ]);
     }

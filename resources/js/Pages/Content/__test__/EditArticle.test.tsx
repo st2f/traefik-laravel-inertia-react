@@ -8,27 +8,6 @@ import {
   mockRawCategories,
   mockRouter,
 } from "@/__mocks__/testData";
-import { vi } from 'vitest';
-
-// -----------------------------
-// Mock the useData hook
-// -----------------------------
-vi.mock('@/Services/useData.js', () => ({
-  useData: vi.fn((url: string) => {
-    if (url.includes('/api/articles')) {
-      return {
-        id: mockArticle.id,
-        title: mockArticle.title,
-        content: mockArticle.content,
-        categoryId: mockArticle.categoryId,
-      };
-    }
-    if (url.includes('/api/categories')) {
-      return mockRawCategories;
-    }
-    return {};
-  }),
-}));
 
 describe('EditArticle Component', () => {
 
@@ -36,7 +15,8 @@ describe('EditArticle Component', () => {
     const { container } = renderWithProviders(
       <EditArticle
         auth={mockAuth}
-        id={mockArticle.id}
+        article={mockArticle}
+        categories={mockRawCategories}
       />
     );
 
@@ -66,7 +46,7 @@ describe('EditArticle Component', () => {
     expect(container.innerHTML).toContain(mockArticle.content);
 
     // --- Category select ---
-    expect(container.innerHTML).toContain(mockRawCategories[0].categoryName);
+    expect(screen.getByLabelText('Category')).toHaveDisplayValue('Science');
 
     // debug output
     //screen.debug();
@@ -74,7 +54,7 @@ describe('EditArticle Component', () => {
   });
 
   it('sends a DELETE request when deleting the article', () => {
-    renderWithProviders(<EditArticle auth={mockAuth} id={mockArticle.id} />);
+    renderWithProviders(<EditArticle auth={mockAuth} article={mockArticle} categories={mockRawCategories} />);
 
     fireEvent.click(screen.getByRole('button', { name: 'delete' }));
 

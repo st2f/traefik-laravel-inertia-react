@@ -1,6 +1,5 @@
 // resources/js/setupTests.ts
 import '@testing-library/jest-dom';
-import { vi } from 'vitest';
 
 // -----------------------------
 // Mock global route() helper (Ziggy)
@@ -23,25 +22,6 @@ global.route = (name?: string, params?: Record<string, never>) => {
 
   return `${baseUrl}/${name}${paramStr}`;
 };
-
-// -----------------------------
-// Mock global fetch (for useData.js or any API calls)
-// -----------------------------
-global.fetch = vi.fn((url: string) =>
-  Promise.resolve({
-    json: () =>
-      Promise.resolve(
-        url.includes('/api/articles')
-          ? { id: 1, title: 'Sample Article', content: 'Lorem ipsum' }
-          : url.includes('/api/categories')
-            ? [
-              { id: 1, name: 'Category 1' },
-              { id: 2, name: 'Category 2' },
-            ]
-            : {}
-      ),
-  })
-);
 
 // -----------------------------
 // Mock authenticated user for AuthenticatedLayout

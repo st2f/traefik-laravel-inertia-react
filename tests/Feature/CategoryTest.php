@@ -30,11 +30,16 @@ class CategoryTest extends TestCase
 
     public function test_categories_page_is_displayed(): void
     {
+        $category = Category::factory()->create();
+
         $this
             ->actingAs(User::factory()->create())
             ->get('/content/categories')
             ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page->component('Content/EditCategories'));
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Content/EditCategories')
+                ->has('categories', 1)
+                ->where('categories.0.categoryName', $category->categoryName));
     }
 
     public function test_a_category_can_be_created(): void

@@ -14,6 +14,7 @@ class CategoryController extends Controller
     public function edit(): Response
     {
         return Inertia::render('Content/EditCategories', [
+            'categories' => Category::all(),
             'status' => session('status'),
         ]);
     }

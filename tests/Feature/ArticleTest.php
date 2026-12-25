@@ -22,7 +22,33 @@ class ArticleTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Article')
-                ->where('id', (string) $article->id));
+                ->where('article.id', $article->id)
+                ->where('article.title', $article->title)
+                ->where('article.content', $article->content));
+    }
+
+    public function test_article_pages_return_not_found_for_an_unknown_article(): void
+    {
+        $this->get('/article/999')->assertNotFound();
+
+        $this->actingAs(User::factory()->create())->get('/content/999')->assertNotFound();
+    }
+
+    public function test_home_and_dashboard_list_articles_without_their_content(): void
+    {
+        $article = Article::factory()->create();
+        $this->actingAs(User::factory()->create());
+
+        foreach (['/' => 'Home', '/dashboard' => 'Dashboard'] as $url => $component) {
+            $this->get($url)
+                ->assertOk()
+                ->assertInertia(fn (Assert $page) => $page
+                    ->component($component)
+                    ->has('articles', 1)
+                    ->where('articles.0.title', $article->title)
+                    ->missing('articles.0.content')
+                    ->where('categories.0.categoryId', $article->category));
+        }
     }
 
     public function test_guests_cannot_access_article_management(): void
@@ -46,13 +72,17 @@ class ArticleTest extends TestCase
 
         $this->get('/content/new')
             ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page->component('Content/NewArticle'));
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Content/NewArticle')
+                ->where('categories.0.categoryId', $article->category));
 
         $this->get("/content/{$article->id}")
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Content/EditArticle')
-                ->where('id', (string) $article->id));
+                ->where('article.id', $article->id)
+                ->where('article.content', $article->content)
+                ->where('categories.0.categoryId', $article->category));
     }
 
     public function test_an_article_can_be_created(): void
