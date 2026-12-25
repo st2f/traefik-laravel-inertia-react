@@ -9,3 +9,11 @@
 /.github export-ignore
 CHANGELOG.md export-ignore
 .styleci.yml export-ignore
+
+# Framework and starter kit scaffolding, left out of the language statistics
+/bootstrap/** linguist-vendored
+/config/** linguist-vendored
+/public/index.php linguist-vendored
+/app/Http/Controllers/Auth/** linguist-vendored
+/app/Http/Middleware/** linguist-vendored
+/tests/Feature/Auth/** linguist-vendored
