@@ -1,0 +1,153 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Article;
+use App\Models\Category;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\TestCase;
+
+class ArticleTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_public_article_page_is_displayed_to_guests(): void
+    {
+        $article = Article::factory()->create();
+
+        $this->get("/article/{$article->id}")
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Article')
+                ->where('id', (string) $article->id));
+    }
+
+    public function test_guests_cannot_access_article_management(): void
+    {
+        $article = Article::factory()->create();
+
+        $this->get('/content/new')->assertRedirect('/login');
+        $this->get("/content/{$article->id}")->assertRedirect('/login');
+        $this->post('/content/create', ['title' => 'New'])->assertRedirect('/login');
+        $this->patch("/content/{$article->id}", ['title' => 'Changed'])->assertRedirect('/login');
+        $this->get(route('article.destroy', $article->id))->assertRedirect('/login');
+
+        $this->assertDatabaseCount('articles', 1);
+        $this->assertSame($article->title, $article->fresh()->title);
+    }
+
+    public function test_new_and_edit_pages_are_displayed(): void
+    {
+        $article = Article::factory()->create();
+        $this->actingAs(User::factory()->create());
+
+        $this->get('/content/new')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('Content/NewArticle'));
+
+        $this->get("/content/{$article->id}")
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Content/EditArticle')
+                ->where('id', (string) $article->id));
+    }
+
+    public function test_an_article_can_be_created(): void
+    {
+        $category = Category::factory()->create();
+
+        $response = $this
+            ->actingAs(User::factory()->create())
+            ->post('/content/create', [
+                'title' => 'A new article',
+                'category' => $category->categoryId,
+                'content' => '# Heading',
+            ]);
+
+        $article = Article::sole();
+
+        $response->assertSessionHasNoErrors()->assertRedirect("/content/{$article->id}");
+        $this->assertSame('A new article', $article->title);
+        $this->assertSame($category->categoryId, $article->category);
+        $this->assertSame('# Heading', $article->content);
+    }
+
+    #[DataProvider('requiredFields')]
+    public function test_an_article_cannot_be_created_without_a_required_field(string $field): void
+    {
+        $data = Article::factory()->make()->toArray();
+        unset($data[$field]);
+
+        $this
+            ->actingAs(User::factory()->create())
+            ->from('/content/new')
+            ->post('/content/create', $data)
+            ->assertSessionHasErrors([$field])
+            ->assertRedirect('/content/new');
+
+        $this->assertDatabaseCount('articles', 0);
+    }
+
+    public static function requiredFields(): array
+    {
+        return [
+            'title' => ['title'],
+            'category' => ['category'],
+            'content' => ['content'],
+        ];
+    }
+
+    public function test_updating_one_field_leaves_the_others_unchanged(): void
+    {
+        $article = Article::factory()->create();
+
+        $this
+            ->actingAs(User::factory()->create())
+            ->patch("/content/{$article->id}", ['title' => 'Changed'])
+            ->assertSessionHasNoErrors()
+            ->assertRedirect("/content/{$article->id}");
+
+        $updated = $article->fresh();
+        $this->assertSame('Changed', $updated->title);
+        $this->assertSame($article->category, $updated->category);
+        $this->assertSame($article->content, $updated->content);
+    }
+
+    public function test_empty_values_are_ignored_on_update(): void
+    {
+        $article = Article::factory()->create();
+
+        $this
+            ->actingAs(User::factory()->create())
+            ->patch("/content/{$article->id}", ['title' => '', 'content' => 'Changed'])
+            ->assertRedirect("/content/{$article->id}");
+
+        $updated = $article->fresh();
+        $this->assertSame($article->title, $updated->title);
+        $this->assertSame('Changed', $updated->content);
+    }
+
+    public function test_an_article_can_be_deleted(): void
+    {
+        [$deleted, $kept] = Article::factory()->count(2)->create();
+
+        $this
+            ->actingAs(User::factory()->create())
+            ->get(route('article.destroy', $deleted->id))
+            ->assertRedirect('/dashboard');
+
+        $this->assertModelMissing($deleted);
+        $this->assertModelExists($kept);
+    }
+
+    public function test_updating_or_deleting_an_unknown_article_returns_not_found(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $this->patch('/content/999', ['title' => 'Changed'])->assertNotFound();
+        $this->get(route('article.destroy', 999))->assertNotFound();
+    }
+}
