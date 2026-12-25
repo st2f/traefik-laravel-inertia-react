@@ -14,10 +14,18 @@ export type Category = {
   categoryName: string;
 };
 
+export type User = {
+  id: number;
+  name: string;
+  email: string;
+  email_verified_at: string | null;
+};
+
 export type Auth = {
-  user: {
-    id: number;
-    name: string;
-    email: string;
-  };
+  user: User;
+};
+
+export type SharedPageProps = {
+  appName: string;
+  auth: { user: User | null };
 };

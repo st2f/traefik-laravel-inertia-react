@@ -94,7 +94,7 @@ export default function Edit({ auth, categories }: EditCategoriesProps) {
               <div className="w-12">{c.categoryId}</div>
               <div className="grow">
                 <TextInput
-                id={c.categoryId}
+                id={String(c.categoryId)}
                 type="text"
                 defaultValue={c.categoryName}
                 onChange={handleChange}
@@ -138,7 +138,7 @@ export default function Edit({ auth, categories }: EditCategoriesProps) {
                 </div>
                 <div>
                 <PrimaryButton
-                  disabled={actionAdd?'':'disabled'}
+                  disabled={!actionAdd}
                   className='w-24'
                   onClick={(event)=> handleClickAdd(event)}
                 ><span className='pl-4'></span>Add</PrimaryButton>

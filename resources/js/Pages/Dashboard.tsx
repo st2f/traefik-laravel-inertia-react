@@ -56,7 +56,7 @@ export default function Dashboard({ auth, articles, categories }: DashboardProps
                 return (
                   <tr key={post.id} className="odd:bg-white even:bg-gray-50 dark:odd:bg-gray-900/50 dark:even:bg-gray-950">
                   <th scope="row" className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                    <a target="_blank" href={route('article', post.id )}>
+                    <a target="_blank" href={route('article', { id: post.id })}>
                       <span className="inline-flex items-baseline">
                         <img src="/images/external.svg" alt="" className="self-center w-5 h-5 rounded-full mx-1" />
                         <span>{post.id}</span>
@@ -64,7 +64,7 @@ export default function Dashboard({ auth, articles, categories }: DashboardProps
                     </a>
                   </th>
                   <td className="px-6 py-4">
-                    <Link href={route('article.update', post.id )} >
+                    <Link href={route('article.edit', { id: post.id })} >
                       {post.title}
                     </Link>
                   </td>

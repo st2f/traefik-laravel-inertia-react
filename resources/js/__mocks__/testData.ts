@@ -10,6 +10,7 @@ export const mockAuth = {
     id: 1,
     name: 'Test User',
     email: 'test@example.com',
+    email_verified_at: null,
   },
 };
 

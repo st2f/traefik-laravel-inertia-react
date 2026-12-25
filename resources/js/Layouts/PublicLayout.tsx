@@ -1,9 +1,10 @@
+import type { SharedPageProps } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
 import { Helmet,HelmetProvider } from 'react-helmet-async';
 
 export default function Public({ title,children }) {
 
-  const props = usePage().props;
+  const props = usePage<SharedPageProps>().props;
   const pageTitle = `${ title } - ${ props.appName }`;
 
   return (

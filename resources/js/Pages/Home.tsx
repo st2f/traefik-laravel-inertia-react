@@ -22,7 +22,7 @@ export default function Home({ articles, categories }: HomeProps) {
           return (
             <div className="post-card" key={post.id}>
               <div className="post-title pt-1">
-                <Link href={route('article', post.id )}>
+                <Link href={route('article', { id: post.id })}>
                   {post.title + ' '}
                   <span className="inline-flex shrink-0 items-center rounded-full bg-indigo-50 px-1.5 py-0.5 text-xs font-medium text-indigo-700 ring-1 ring-indigo-600/20 ring-inset">
                     {getCatName(post.category, categories)}

@@ -2,11 +2,18 @@ import InputError from '@/Components/InputError';
 import InputLabel from '@/Components/InputLabel';
 import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
-import { Link, useForm, usePage } from '@inertiajs/react';
+import { Link, useForm } from '@inertiajs/react';
+import type { User } from '@/types';
 import { Transition } from '@headlessui/react';
 
-export default function UpdateProfileInformation({ mustVerifyEmail, status, className = '' }) {
-  const user = usePage().props.auth.user;
+type ProfileInformationProps = {
+  user: User;
+  mustVerifyEmail: boolean;
+  status: string | null;
+  className?: string;
+};
+
+export default function UpdateProfileInformation({ user, mustVerifyEmail, status, className = '' }: ProfileInformationProps) {
 
   const { data, setData, patch, errors, processing, recentlySuccessful } = useForm({
     name: user.name,
