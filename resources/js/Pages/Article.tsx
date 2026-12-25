@@ -1,10 +1,8 @@
 import PublicLayout from '@/Layouts/PublicLayout';
 import CodeHighlighter from '@/Components/CodeHighlight';
-import { useData } from '@/Services/useData.js';
+import type { Article as ArticleData } from '@/types';
 
-export default function Article({ id }) {
-
-  const article = useData(`/api/articles/${id}`);
+export default function Article({ article }: { article: ArticleData }) {
 
   return (
     <PublicLayout title={article.title}>

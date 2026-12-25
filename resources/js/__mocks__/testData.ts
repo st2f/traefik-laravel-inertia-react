@@ -20,7 +20,9 @@ export const mockArticle = {
   id: 1,
   title: 'Article 1 update', // matches your test expectation
   content: 'This is a sample article content.',
-  categoryId: 1, // matches one of the categories below
+  category: 2, // matches one of the categories below
+  created_at: null,
+  updated_at: null,
 };
 
 // -----------------------------

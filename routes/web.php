@@ -3,6 +3,8 @@
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProfileController;
+use App\Models\Article;
+use App\Models\Category;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -21,13 +23,19 @@ use Inertia\Inertia;
 // public
 
 Route::get('/', function () {
-    return Inertia::render('Home');
+    return Inertia::render('Home', [
+        'articles' => Article::summaries(),
+        'categories' => Category::all(),
+    ]);
 })->name('home');
 
 Route::get('/article/{id}', [ArticleController::class,'show'])->name('article');
 
 Route::get('/dashboard', function () {
-    return Inertia::render('Dashboard');
+    return Inertia::render('Dashboard', [
+        'articles' => Article::summaries(),
+        'categories' => Category::all(),
+    ]);
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 // admin

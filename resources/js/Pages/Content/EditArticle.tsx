@@ -11,12 +11,15 @@ import CodeHighlighter from '@/Components/CodeHighlight';
 import { router, useForm } from '@inertiajs/react';
 import { Transition } from '@headlessui/react';
 import { useState } from 'react';
-import { useData } from '@/Services/useData.js';
+import type { Article, Auth, Category } from '@/types';
 
-export default function Edit({ auth, id }) {
-  const article = useData(`/api/articles/` + id);
-  const categories = useData(`/api/categories`);
+type EditArticleProps = {
+  auth: Auth;
+  article: Article;
+  categories: Category[];
+};
 
+export default function Edit({ auth, article, categories }: EditArticleProps) {
   const mapCategories = categories.map(({ categoryId: value, categoryName: label }) => ({
     value,
     label,
@@ -52,7 +55,7 @@ export default function Edit({ auth, id }) {
   return (
     <AuthenticatedLayout
       user={auth.user}
-      header={<h2 className="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">Article {id} update</h2>}
+      header={<h2 className="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">Article {article.id} update</h2>}
       title={article.title}
     >
 
@@ -63,7 +66,7 @@ export default function Edit({ auth, id }) {
             <form onSubmit={submit} className="space-y-6">
 
               <div>
-                <a href={route('article', id )}>
+                <a href={route('article', article.id)}>
           <span className="inline-flex items-baseline">
             <img src="/images/external.svg" alt="" className="self-center w-5 h-5 rounded-full mx-1" />
             <span><InputLabel htmlFor="title" value="Title" /></span>
@@ -153,7 +156,7 @@ export default function Edit({ auth, id }) {
               </div>
 
             </form>
-            <DangerButton onClick={() => router.delete(route('article.destroy', {id: id}))}>delete</DangerButton>
+            <DangerButton onClick={() => router.delete(route('article.destroy', {id: article.id}))}>delete</DangerButton>
 
           </div>
         </div>

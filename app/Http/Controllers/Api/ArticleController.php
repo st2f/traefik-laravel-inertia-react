@@ -12,9 +12,7 @@ class ArticleController extends Controller
      */
     public function index()
     {
-        $articles =  Article::all('id', 'title', 'category', 'created_at', 'updated_at');
-
-        return response()->json($articles);
+        return response()->json(Article::summaries());
     }
 
     /**

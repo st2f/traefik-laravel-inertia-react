@@ -1,12 +1,14 @@
 import { Link } from '@inertiajs/react';
 import PublicLayout from '@/Layouts/PublicLayout';
-import { useData } from '@/Services/useData.js';
 import { getCatName } from '@/Services/categoryUtil.js';
+import type { ArticleSummary, Category } from '@/types';
 
-export default function MyApp() {
+type HomeProps = {
+  articles: ArticleSummary[];
+  categories: Category[];
+};
 
-  const posts = useData(`/api/articles`);
-  const categories = useData(`/api/categories`);
+export default function Home({ articles, categories }: HomeProps) {
 
   return (
     <PublicLayout title="Develop, learn, experiment">
@@ -16,7 +18,7 @@ export default function MyApp() {
       </div>
 
       <div className="posts-container pb-5 leading-7">
-        {posts.map((post) => {
+        {articles.map((post) => {
           return (
             <div className="post-card" key={post.id}>
               <div className="post-title pt-1">

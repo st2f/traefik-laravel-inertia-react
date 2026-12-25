@@ -3,17 +3,21 @@ import PrimaryButton from '@/Components/PrimaryButton';
 import DangerButton from '@/Components/DangerButton';
 import TextInput from '@/Components/TextInput';
 import { useState } from 'react';
-import { useData } from '@/Services/useData.js';
+import type { Auth, Category } from '@/types';
 
 import { router } from '@inertiajs/react'
 
-export default function Edit({ auth }) {
+type EditCategoriesProps = {
+  auth: Auth;
+  categories: Category[];
+};
+
+export default function Edit({ auth, categories }: EditCategoriesProps) {
 
   const defaultNewId = 'newCategory';
   const [data, setData] = useState({});
   const [addCat, setAddCat] = useState(false);
   const [actionAdd, setActionAdd] = useState(false);
-  const categories = useData('/api/categories');
 
   function handleChange(e) {
     const key = e.target.id;

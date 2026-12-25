@@ -1,14 +1,17 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head } from '@inertiajs/react';
 import { Link } from '@inertiajs/react';
-import { useData } from '@/Services/useData.js';
 import PrimaryButton from '@/Components/PrimaryButton';
 import { getCatName } from '@/Services/categoryUtil.js';
+import type { ArticleSummary, Auth, Category } from '@/types';
 
-export default function Dashboard({ auth }) {
+type DashboardProps = {
+  auth: Auth;
+  articles: ArticleSummary[];
+  categories: Category[];
+};
 
-  const posts = useData(`/api/articles`);
-  const categories = useData(`/api/categories`);
+export default function Dashboard({ auth, articles, categories }: DashboardProps) {
 
   return (
     <AuthenticatedLayout
@@ -49,7 +52,7 @@ export default function Dashboard({ auth }) {
             </thead>
             <tbody>
 
-              {posts.map((post) => {
+              {articles.map((post) => {
                 return (
                   <tr key={post.id} className="odd:bg-white even:bg-gray-50 dark:odd:bg-gray-900/50 dark:even:bg-gray-950">
                   <th scope="row" className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">

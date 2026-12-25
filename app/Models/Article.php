@@ -2,10 +2,11 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
-use Illuminate\Database\Eloquent\Model;
 
 class Article extends Model
 {
@@ -37,4 +38,14 @@ class Article extends Model
      */
     protected $casts = [
     ];
+
+    /**
+     * All articles without their content, for lists.
+     *
+     * @return Collection<int, self>
+     */
+    public static function summaries(): Collection
+    {
+        return self::all(['id', 'title', 'category', 'created_at', 'updated_at']);
+    }
 }
