@@ -1,30 +1,29 @@
-import { forwardRef, useEffect, useRef } from "react";
+import { forwardRef, type InputHTMLAttributes, useEffect, useImperativeHandle, useRef } from 'react';
 
-interface TextInputProps {
-  id?: string;
-}
+type TextInputProps = InputHTMLAttributes<HTMLInputElement> & {
+  isFocused?: boolean;
+};
 
-export default forwardRef(function TextInput(
-  { type = "text", className = "", isFocused = false, ...props },
+export default forwardRef<HTMLInputElement, TextInputProps>(function TextInput(
+  { type = 'text', className = '', isFocused = false, ...props },
   ref,
 ) {
-  // @ts-ignore
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const input = ref ? ref : useRef();
+  const input = useRef<HTMLInputElement>(null);
+
+  useImperativeHandle(ref, () => input.current);
 
   useEffect(() => {
     if (isFocused) {
-      input.current.focus();
+      input.current?.focus();
     }
-  }, [input, isFocused]);
+  }, [isFocused]);
 
-  // @ts-ignore
   return (
     <input
       {...props}
       type={type}
       className={
-        "border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-indigo-500 dark:focus:border-indigo-600 focus:ring-indigo-500 dark:focus:ring-indigo-600 rounded-md shadow-sm " +
+        'border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-indigo-500 dark:focus:border-indigo-600 focus:ring-indigo-500 dark:focus:ring-indigo-600 rounded-md shadow-sm ' +
         className
       }
       ref={input}
