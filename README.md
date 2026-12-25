@@ -8,8 +8,7 @@ It includes a complete production-style environment:
 * **Docker + Traefik** for local and cloud deployments
 * **GitHub Actions CI/CD** with parallel jobs
 * **Self-hosted runners** [(Dockerized)](https://github.com/st2f/runner)
-* **Automated testing**: unit, integration, E2E
-* **Playwright tests running against a real remote test server**
+* **Automated testing**: unit and integration tests, plus a smoke check after each deploy
 
 The app itself is intentionally simple:
 ✅ *Create, edit, and preview Markdown articles stored in a database.*
@@ -51,15 +50,9 @@ The project uses the default test suite from **Laravel Breeze + Inertia**: <img 
 
 ---
 
-## ✅ End-to-End Tests
+## ✅ Smoke Check
 
-All E2E tests run with **Playwright**, simulating real user interactions.
-
-- ✅ **Smoke tests** are tagged and executed only on specific branches (fast feedback).
-- ✅ Full E2E tests run on `main`.
-- ✅ Tests target a **real remote test server** behind Traefik.
-
-<img width="2136" height="1478" src="https://github.com/user-attachments/assets/b332eb87-f44f-43d5-af57-169f9d70658a" />
+After each deploy, the pipeline checks that the home page, the login page and the public API respond successfully.
 
 ---
 

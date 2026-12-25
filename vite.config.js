@@ -19,7 +19,6 @@ export default defineConfig({
             '**/__tests__/**/*.{js,tsx}'
         ],
         exclude: [
-            'resources/js/e2e/**',  // ignore Playwright e2e files
             'node_modules/**'
         ],
         setupFiles: './resources/js/setupTests.js', // optional for RTL global imports
