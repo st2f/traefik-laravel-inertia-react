@@ -56,5 +56,9 @@
     "react-syntax-highlighter": "^15.6.1",
     "refractor": "^5.0.0",
     "remark-gfm": "^4.0.1"
+  },
+  "allowScripts": {
+    "esbuild@0.25.2": true,
+    "fsevents@2.3.3": true
   }
 }
