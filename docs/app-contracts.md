@@ -27,10 +27,11 @@ The API is read-only: `POST`, `PUT`, `PATCH` and `DELETE` on articles and catego
 
 ### Session
 
-| Method | Path      | Body                             | Success                                               | Errors           |
-| ------ | --------- | -------------------------------- | ----------------------------------------------------- | ---------------- |
-| POST   | `/login`  | `email`, `password`, `remember`? | Redirect to the page first requested, or `/dashboard` | Error on `email` |
-| POST   | `/logout` |                                  | Redirect to `/`                                       |                  |
+| Method | Path                   | Body                             | Success                                               | Errors           |
+| ------ | ---------------------- | -------------------------------- | ----------------------------------------------------- | ---------------- |
+| GET    | `/sanctum/csrf-cookie` |                                  | `204`, sets the `XSRF-TOKEN` and session cookies      |                  |
+| POST   | `/login`               | `email`, `password`, `remember`? | Redirect to the page first requested, or `/dashboard` | Error on `email` |
+| POST   | `/logout`              |                                  | Redirect to `/`                                       |                  |
 
 After 5 failed logins for the same email and IP, further attempts are temporarily blocked with an error on `email`.
 
@@ -62,7 +63,7 @@ Deleting a category keeps its articles. They then show the category `UNDEFINED`.
 | Validation error              | Redirect back, message under the field | `422` with `errors.<field>`     |
 | Missing or invalid CSRF token | `419`                                  | `419`                           |
 
-To call session endpoints from an HTTP client, `GET /login` first, then send the URL-decoded `XSRF-TOKEN` cookie as the `X-XSRF-TOKEN` header. Read the cookie again after logging in, because the token changes.
+To call session endpoints from an HTTP client, `GET /sanctum/csrf-cookie` first, then send the URL-decoded `XSRF-TOKEN` cookie as the `X-XSRF-TOKEN` header. Read the cookie again after logging in, because the token changes.
 
 ## Data
 
