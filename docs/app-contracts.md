@@ -37,13 +37,14 @@ After 5 failed logins for the same email and IP, further attempts are temporaril
 
 ### Articles (login required)
 
-| Method | Path              | Body                                  | Success                     | Errors     |
-| ------ | ----------------- | ------------------------------------- | --------------------------- | ---------- |
-| POST   | `/content/create` | `title`, `category`, `content`        | Redirect to `/content/{id}` | Validation |
-| PATCH  | `/content/{id}`   | Any of `title`, `category`, `content` | Redirect to `/content/{id}` | `404`      |
-| DELETE | `/content/{id}`   |                                       | Redirect to `/dashboard`    | `404`      |
+| Method | Path              | Body                                  | Success                     | Errors            |
+| ------ | ----------------- | ------------------------------------- | --------------------------- | ----------------- |
+| POST   | `/content/create` | `title`, `category`, `content`        | Redirect to `/content/{id}` | Validation        |
+| PATCH  | `/content/{id}`   | Any of `title`, `category`, `content` | Redirect to `/content/{id}` | Validation, `404` |
+| DELETE | `/content/{id}`   |                                       | Redirect to `/dashboard`    | `404`             |
 
 - PATCH ignores empty values: sending `title: ""` leaves the title unchanged.
+- category must be the categoryId of an existing category. PATCH checks this only when the value changes.
 
 ### Categories (login required)
 

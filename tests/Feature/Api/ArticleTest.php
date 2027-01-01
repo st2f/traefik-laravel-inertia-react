@@ -57,7 +57,9 @@ class ArticleTest extends TestCase
 
     public function test_an_unknown_article_returns_not_found(): void
     {
-        $this->getJson('/api/articles/999')->assertNotFound();
+        $this->getJson('/api/articles/999')
+            ->assertNotFound()
+            ->assertJsonPath('message', 'Not Found');
     }
 
     public function test_responses_carry_rate_limit_headers(): void

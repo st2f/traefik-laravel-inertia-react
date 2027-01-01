@@ -130,6 +130,52 @@ class ArticleTest extends TestCase
         ];
     }
 
+    #[DataProvider('invalidCategories')]
+    public function test_an_invalid_category_is_rejected(string|int $category): void
+    {
+        $article = Article::factory()->create();
+        $this->actingAs(User::factory()->create());
+
+        $this->postJson('/content/create', [
+            'title' => 'New',
+            'category' => $category,
+            'content' => 'Content',
+        ])->assertUnprocessable()->assertJsonValidationErrors('category');
+
+        $this->patchJson("/content/{$article->id}", ['category' => $category])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('category');
+
+        $this->assertDatabaseCount('articles', 1);
+        $this->assertSame($article->category, $article->fresh()->category);
+    }
+
+    public static function invalidCategories(): array
+    {
+        return [
+            'not an integer' => ['category-name'],
+            'unknown category' => [999],
+        ];
+    }
+
+    public function test_an_article_can_be_edited_after_its_category_is_deleted(): void
+    {
+        $article = Article::factory()->create();
+        Category::findOrFail($article->category)->delete();
+
+        $this
+            ->actingAs(User::factory()->create())
+            ->patch("/content/{$article->id}", [
+                'title' => 'Changed',
+                'category' => (string) $article->category,
+                'content' => $article->content,
+            ])
+            ->assertSessionHasNoErrors()
+            ->assertRedirect("/content/{$article->id}");
+
+        $this->assertSame('Changed', $article->fresh()->title);
+    }
+
     public function test_updating_one_field_leaves_the_others_unchanged(): void
     {
         $article = Article::factory()->create();

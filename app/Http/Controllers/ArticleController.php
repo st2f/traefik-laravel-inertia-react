@@ -6,6 +6,7 @@ use App\Http\Requests\ArticleStoreRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 use App\Models\Article;
@@ -42,7 +43,7 @@ class ArticleController extends Controller
         $request->validate([
             'title' => ['required'],
             'content' => ['required'],
-            'category' => ['required'],
+            'category' => ['required', 'integer', 'exists:categories,categoryId'],
         ]);
 
         $article = new Article();
@@ -58,6 +59,15 @@ class ArticleController extends Controller
         if ($id && ($request->title || $request->category || $request->content)) {
 
             $article = Article::findOrFail($id);
+
+            // if category changes, check that it exists
+            $request->validate([
+                'category' => [
+                    'nullable',
+                    'integer',
+                    Rule::when($request->category != $article->category, ['exists:categories,categoryId']),
+                ],
+            ]);
 
             $request->title && $article->title = $request->title;
             $request->category && $article->category = $request->category;

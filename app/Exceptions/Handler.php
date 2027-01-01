@@ -2,7 +2,9 @@
 
 namespace App\Exceptions;
 
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Throwable;
 
 class Handler extends ExceptionHandler
@@ -23,6 +25,12 @@ class Handler extends ExceptionHandler
      */
     public function register(): void
     {
+        // do not expose the model class name
+        $this->map(
+            ModelNotFoundException::class,
+            fn (ModelNotFoundException $e) => new NotFoundHttpException('Not Found', $e),
+        );
+
         $this->reportable(function (Throwable $e) {
             //
         });
