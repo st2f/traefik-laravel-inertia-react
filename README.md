@@ -6,7 +6,15 @@ A small app to create, edit and preview Markdown articles. It gives me a real de
 
 What the app should do is described in [docs/app-contracts.md](docs/app-contracts.md): endpoints, pages, validation rules, error cases and test data.
 
-Built with Laravel, Inertia, React and TypeScript. It runs on:
+Test projects that use it as their target:
+
+| Project                                                                  | Focus                       |
+| ------------------------------------------------------------------------ | --------------------------- |
+| [node-test-automation](https://gitlab.com/st2f/node-test-automation)     | Test automation in Node.js  |
+| [python-test-automation](https://gitlab.com/st2f/python-test-automation) | Test automation in Python   |
+| [k6-poc](https://github.com/st2f/k6-poc)                                 | Performance testing with k6 |
+
+It is built with Laravel, Inertia, React and TypeScript and runs on:
 
 - **Docker + Traefik** for local and cloud deployments
 - **GitHub Actions CI/CD** with parallel jobs
